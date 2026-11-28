@@ -5,7 +5,7 @@ from main.models import User
 TEST_PASSWORD = 'some_p@ssword'
 
 
-@pytest.fixture()
+@pytest.fixture
 def create_user():
     def _create_user(**kwargs) -> User:
         user = User.objects.create_user(
