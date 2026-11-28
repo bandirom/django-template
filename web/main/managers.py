@@ -12,7 +12,7 @@ class UserManager(BaseUserManager["User"]):
     Email is the unique identifier for authentication instead of usernames.
     """
 
-    def create_user(self, email: str, password: str, **extra_fields: Any) -> "User":
+    def create_user(self, email: str, password: str, **extra_fields: Any) -> User:
         """Create and save a User with the given email and password."""
         _email: str = self.normalize_email(email)
         user = self.model(email=_email, **extra_fields)
@@ -20,7 +20,7 @@ class UserManager(BaseUserManager["User"]):
         user.save(using=self._db)
         return user
 
-    def create_superuser(self, email: str, password: str, **extra_fields: Any) -> "User":
+    def create_superuser(self, email: str, password: str, **extra_fields: Any) -> User:
         """Create and save a SuperUser with the given email and password."""
         extra_fields['is_staff'] = True
         extra_fields['is_superuser'] = True
