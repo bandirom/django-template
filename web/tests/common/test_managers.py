@@ -6,6 +6,7 @@ TEST_PASSWORD = 'password1234'
 
 pytestmark = [pytest.mark.django_db]
 
+
 def test_create_user():
     user = User.objects.create_user(
         email='tom.cruize@test.com', password=TEST_PASSWORD, first_name='Tom', last_name='Cruise'

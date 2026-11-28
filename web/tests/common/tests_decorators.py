@@ -12,6 +12,7 @@ locmem_cache = override_settings(CACHES=CACHES)
 
 pytestmark = [pytest.mark.django_db]
 
+
 def test_except_decorator():
     user = User.objects.create_user(email='test111@test.com', password=TEST_PASSWORD)
 
