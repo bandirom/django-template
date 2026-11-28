@@ -2,6 +2,7 @@ from typing import Any
 
 from django.db.models import Model, QuerySet
 
+
 class BaseQuery[ModelT: Model]:
     model: type[ModelT]
 

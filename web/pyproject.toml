@@ -7,9 +7,6 @@ authors = ["Nazarii <bandirom1@gmail.com>"]
 package-mode = false
 
 classifiers = [
-    "Programming Language :: Python",
-    "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
     "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
@@ -61,10 +58,10 @@ requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
 
 [tool.pytest.ini_options]
-norecursedirs = [".git ", "node_modules", "venv"]
+norecursedirs = [".git", "node_modules", "venv", ".venv"]
 addopts = "--tb=short --nomigrations -s"
-python_files = "*test*.py"
-python_classes = "*Test*"
+python_files = ["test_*.py", "*_test.py"]
+python_classes = "Test*"
 log_cli = "true"
 log_cli_level = "info"
 
@@ -98,7 +95,7 @@ exclude_lines = [
 output = "coverage.xml"
 
 [tool.mypy]
-python_version = "3.13"
+python_version = "3.14"
 cache_dir = ".cache/mypy"
 exclude = [
   "tests"
@@ -114,7 +111,7 @@ module = ["*.migrations.*", "manage"]
 ignore_errors = true
 
 [[tool.mypy.overrides]]
-module = ['celery.*', 'django_filters', 'kombu.*', 'drf_yasg.*', 'factory.*', 'src.additional_settings.*']
+module = ['celery.*', 'django_filters', 'kombu.*', 'factory.*', 'src.additional_settings.*']
 ignore_missing_imports = true
 
 
@@ -153,9 +150,18 @@ select = [
   "C4", # flake8-comprehensions
   "UP", # pyupgrade
   "N",  # pep8-naming
+  "S",    # bandit
+  "SIM",  # simplify
+  "PT",   # pytest style
+  "RUF",
+  "TC",   # type-checking imports
+  "DTZ",  # naive datetime
+  "T20",  # print
 ]
+
 ignore = [
   "D",
+  "RUF012",
 ]
 
 [tool.ruff.lint.isort]

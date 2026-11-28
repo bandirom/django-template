@@ -1,9 +1,5 @@
-from typing import TYPE_CHECKING, Any
-
+from main.common.base_query import BaseQuery
 from main.models import User
-
-if TYPE_CHECKING:
-    from django.db.models import QuerySet
 
 
 class UserQuery(BaseQuery[User]):

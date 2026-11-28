@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 
 
 class HealthCheckMiddleware(MiddlewareMixin):
-    def process_request(self, request: 'HttpRequest') -> HttpResponse | None:
+    def process_request(self, request: "HttpRequest") -> HttpResponse | None:
         if request.META['PATH_INFO'] == settings.HEALTH_CHECK_URL:
             return HttpResponse('pong')
         return None
@@ -21,7 +21,7 @@ class TimezoneMiddleware:
     def __init__(self, get_response) -> None:
         self.get_response = get_response
 
-    def __call__(self, request: 'HttpRequest'):
+    def __call__(self, request: "HttpRequest"):
         if tzname := request.COOKIES.get(getattr(settings, 'TIMEZONE_COOKIE_NAME', 'timezone')):
             timezone.activate(ZoneInfo(tzname))
         else:
