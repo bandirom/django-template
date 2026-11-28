@@ -19,7 +19,7 @@ class LoginView(GenericAPIView):
     response_serializer_class = serializers.LoginResponseSerializer
     permission_classes = (AllowAny,)
 
-    def post(self, request: "Request") -> "Response":
+    def post(self, request: "Request") -> Response:
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
 
@@ -36,7 +36,7 @@ class LoginView(GenericAPIView):
 class LogoutView(APIView):
     permission_classes = (IsAuthenticated,)
 
-    def post(self, request: "Request") -> "Response":
+    def post(self, request: "Request") -> Response:
         service = LogoutService(request, settings=settings.REST_AUTH)
         response = Response(status=HTTP_204_NO_CONTENT)
         service.logout(response)
