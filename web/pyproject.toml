@@ -185,10 +185,5 @@ skip-magic-trailing-comma = false
 docstring-code-format = true
 
 [tool.ruff.lint.per-file-ignores]
-"__init__.py" = ["F401", "D104"]
-"src/additional_settings/__init__.py" = ["F403"]
-"settings.py" = ["E501", "F403"]
-"manage.py" = ["D"]
-"migrations/*" = ["ALL"]
-"tests/*" = ["D", "S101", "S104", "S106"]
 "gunicorn.conf.py" = ["N999"]
+"tests/*" = ["D", "S101", "S105", "S106"]
