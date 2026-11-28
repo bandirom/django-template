@@ -1,10 +1,9 @@
 import pytest
-from django.contrib.auth import get_user_model
 from django.test import override_settings
 
 from main.common import decorators
+from main.models import User
 
-User = get_user_model()
 TEST_PASSWORD = 'test_test_test'
 
 CACHES = {'default': {'BACKEND': 'django.core.cache.backends.locmem.LocMemCache'}}

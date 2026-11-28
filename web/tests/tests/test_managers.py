@@ -1,7 +1,7 @@
 import pytest
-from django.contrib.auth import get_user_model
 
-User = get_user_model()
+from main.models import User
+
 TEST_PASSWORD = 'password1234'
 
 pytestmark = [pytest.mark.django_db]
@@ -13,6 +13,7 @@ def test_create_user():
     assert user.is_active
     assert str(user) == 'tom.cruize@test.com'
     assert user.full_name == 'Tom Cruise'
+    assert user.check_password(TEST_PASSWORD)
 
 
 def test_create_super_user():
