@@ -23,5 +23,5 @@ class TemplateAPIView(APIView):
     template_name: str = ''
 
     @extend_schema(exclude=True)
-    def get(self, request: "Request", *args, **kwargs):
+    def get(self, request: Request, *args, **kwargs):
         return Response()

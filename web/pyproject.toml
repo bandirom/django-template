@@ -1,15 +1,12 @@
 [tool.poetry]
 name = "Django Template"
-version = "2.0.3"
+version = "2.1.0"
 description = "Django template with REST API, JWT authorization, Celery, Redis, and PostgreSQL"
 license = "MIT"
 authors = ["Nazarii <bandirom1@gmail.com>"]
 package-mode = false
 
 classifiers = [
-    "Programming Language :: Python",
-    "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
     "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
@@ -24,30 +21,30 @@ repository = "https://github.com/bandirom/django-template"
 
 
 [tool.poetry.dependencies]
-python = "^3.13"
-django = "~=5.2"
+python = "^3.14"
+django = "~=6.1"
 psycopg = {extras = ["binary"], version = "~=3.3"}
-redis = "~=7.4"
-djangorestframework = "~=3.17"
-drf-spectacular = "~=0.29"
-celery = "~=5.6"
-django-filter = "~=25.2"
+redis = "~=8.1"
+djangorestframework = "~=3.18"
+drf-spectacular = "~=0.30"
+celery = "~=5.7"
+django-filter = "~=26.2"
 django-cors-headers = "~=4.9"
 djangorestframework-simplejwt = "~=5.5"
-pillow = "~=12.2"
+pillow = "~=13.0"
 django-rosetta = "~=0.10"
-sentry-sdk = "~=2.57"
+sentry-sdk = "~=3.0"
 
 [tool.poetry.group.dev.dependencies]
-django-silk = "~=5.5"
+django-silk = "~=5.6"
 factory-boy = "~=3.3"
-black = "~=26.3"
-ruff = "~=0.15"
-pytest = "~=9.0"
-pytest-django = "~=4.12"
+black = "~=26.10"
+ruff = "~=0.17"
+pytest = "~=9.2"
+pytest-django = "~=4.14"
 pytest-cov = "~=7.1"
-pytest-freezegun = "~=0.4"
-pytest-mock = "~=3.15"
+pytest-freezer = "~=0.4"
+pytest-mock = "~=3.17"
 
 
 [tool.poetry.group.prod]
@@ -61,10 +58,10 @@ requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
 
 [tool.pytest.ini_options]
-norecursedirs = [".git ", "node_modules", "venv"]
+norecursedirs = [".git", "node_modules", "venv", ".venv"]
 addopts = "--tb=short --nomigrations -s"
-python_files = "*test*.py"
-python_classes = "*Test*"
+python_files = ["test_*.py", "*_test.py"]
+python_classes = "Test*"
 log_cli = "true"
 log_cli_level = "info"
 
@@ -98,7 +95,7 @@ exclude_lines = [
 output = "coverage.xml"
 
 [tool.mypy]
-python_version = "3.13"
+python_version = "3.14"
 cache_dir = ".cache/mypy"
 exclude = [
   "tests"
@@ -114,7 +111,7 @@ module = ["*.migrations.*", "manage"]
 ignore_errors = true
 
 [[tool.mypy.overrides]]
-module = ['celery.*', 'django_filters', 'kombu.*', 'drf_yasg.*', 'factory.*', 'src.additional_settings.*']
+module = ['celery.*', 'django_filters', 'kombu.*', 'factory.*', 'src.additional_settings.*']
 ignore_missing_imports = true
 
 
@@ -132,7 +129,7 @@ skip-string-normalization = true
 
 [tool.ruff]
 line-length = 120
-target-version = "py313"
+target-version = "py314"
 extend-exclude = [
   "migrations",
   ".venv",
@@ -148,15 +145,23 @@ select = [
   "W", # pycodestyle warnings
   "F", # pyflakes
   "I", # isort
-  "D", # pydocstyle
   "DJ", # Django rules
   "B", # flake8-bugbear
   "C4", # flake8-comprehensions
   "UP", # pyupgrade
   "N",  # pep8-naming
+  "S",    # bandit
+  "SIM",  # simplify
+  "PT",   # pytest style
+  "RUF",
+  "TC",   # type-checking imports
+  "DTZ",  # naive datetime
+  "T20",  # print
 ]
+
 ignore = [
   "D",
+  "RUF012",
 ]
 
 [tool.ruff.lint.isort]
@@ -180,10 +185,5 @@ skip-magic-trailing-comma = false
 docstring-code-format = true
 
 [tool.ruff.lint.per-file-ignores]
-"__init__.py" = ["F401", "D104"]
-"src/additional_settings/__init__.py" = ["F403"]
-"settings.py" = ["E501", "F403"]
-"manage.py" = ["D"]
-"migrations/*" = ["ALL"]
-"tests/*" = ["D", "S101", "S104", "S106"]
 "gunicorn.conf.py" = ["N999"]
+"tests/*" = ["D", "S101", "S105", "S106"]
