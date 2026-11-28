@@ -1,12 +1,14 @@
 import logging
-from collections.abc import Callable, Iterable
 from functools import wraps
-from typing import Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from celery.exceptions import TimeoutError
 from django.core.cache import cache
 from kombu.exceptions import OperationalError
 from requests.exceptions import RequestException
+
+if TYPE_CHECKING:
+    from collections.abc import Callable, Iterable
 
 logger = logging.getLogger(__name__)
 
