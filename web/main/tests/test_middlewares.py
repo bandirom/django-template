@@ -7,6 +7,6 @@ class MiddlewareTest(APITestCase):
     def test_health_check_middleware(self):
         url = settings.HEALTH_CHECK_URL
         response = self.client.get(url)
-        self.assertEqual(response.status_code, HTTP_200_OK)
-        self.assertEqual(type(response.content), bytes)
-        self.assertEqual(response.content.decode('utf-8'), 'pong')
+        assert response.status_code == HTTP_200_OK
+        assert type(response.content) is bytes
+        assert response.content.decode('utf-8') == 'pong'

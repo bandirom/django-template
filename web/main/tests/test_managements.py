@@ -8,4 +8,4 @@ class ManagementTest(TestCase):
     def test_wait_for_db(self):
         out = StringIO()
         call_command('wait_for_db', stdout=out)
-        self.assertIn('Database available!', out.getvalue())
+        assert 'Database available!' in out.getvalue()

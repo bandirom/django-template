@@ -24,4 +24,4 @@ class CeleryTaskTestCase(TestCase):
             'to_email': 'test@test.com',
         }
         tasks.send_information_email.delay(**data)
-        self.assertEqual(len(mail.outbox), 1)
+        assert len(mail.outbox) == 1
