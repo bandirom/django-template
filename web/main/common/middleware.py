@@ -1,20 +1,24 @@
+from collections.abc import Callable
 from zoneinfo import ZoneInfo
 
 from django.conf import settings
 from django.http import HttpRequest, HttpResponse
 from django.utils import timezone
-from django.utils.deprecation import MiddlewareMixin
 
 
-class HealthCheckMiddleware(MiddlewareMixin):
-    def process_request(self, request: HttpRequest) -> HttpResponse | None:
-        if request.META['PATH_INFO'] == settings.HEALTH_CHECK_URL:
+class HealthCheckMiddleware:
+    def __init__(self, get_response: Callable[[HttpRequest], HttpResponse]) -> None:
+        self.get_response = get_response
+        self.health_url = settings.HEALTH_CHECK_URL
+
+    def __call__(self, request: HttpRequest) -> HttpResponse:
+        if request.path_info == self.health_url:
             return HttpResponse('pong')
-        return None
+        return self.get_response(request)
 
 
 class TimezoneMiddleware:
-    def __init__(self, get_response) -> None:
+    def __init__(self, get_response: Callable[[HttpRequest], HttpResponse]) -> None:
         self.get_response = get_response
 
     def __call__(self, request: HttpRequest):
