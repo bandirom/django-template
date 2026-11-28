@@ -1,6 +1,6 @@
 from django.test import TestCase
 
-from main import utils
+from main.common import utils
 
 
 class UtilsTestCase(TestCase):

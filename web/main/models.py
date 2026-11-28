@@ -6,7 +6,7 @@ from django.utils.translation import gettext_lazy as _
 
 from .managers import UserManager
 
-UserType = TypeVar('UserType', bound='User')
+UserT = TypeVar('UserT', bound='User')
 
 
 class User(AbstractUser):
@@ -16,7 +16,7 @@ class User(AbstractUser):
     USERNAME_FIELD: str = 'email'
     REQUIRED_FIELDS: list[str] = []
 
-    objects = UserManager()  # type: ignore
+    objects = UserManager()
 
     class Meta:
         verbose_name = _('User')
